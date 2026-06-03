@@ -74,6 +74,11 @@ class XAirSwitch(CoordinatorEntity[XAirCoordinator], SwitchEntity):
         """Return whether the switch is on in Home Assistant terms."""
         return self.entity_description.osc_to_ha(self.coordinator.get_value(self.osc_path))
 
+    @property
+    def available(self) -> bool:
+        """Return whether the mixer and this channel state are available."""
+        return self.coordinator.mixer_available and self.coordinator.get_value(self.osc_path) is not None
+
     async def async_turn_on(self, **kwargs: Any) -> None:
         """Turn on the Home Assistant switch."""
         await self.coordinator.async_set_value(

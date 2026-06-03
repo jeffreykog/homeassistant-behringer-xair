@@ -42,6 +42,7 @@ class XAirCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.client = XAirClient(hass, self.host, self.port, self._handle_message)
         self._keepalive_task: asyncio.Task[None] | None = None
         self._state: dict[str, Any] = {}
+        self.mixer_available = False
 
         super().__init__(
             hass,
@@ -73,6 +74,7 @@ class XAirCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 continue
             path, value = result
             self._state[path] = value
+        self.mixer_available = any(result is not None for result in results)
         return dict(self._state)
 
     async def _async_read_channel_state(self, channel: int) -> tuple[str, Any] | None:
@@ -99,6 +101,7 @@ class XAirCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         """Write a value and update the shared state cache."""
         await self.client.async_write_field(path, value)
         self._state[path] = value
+        self.mixer_available = True
         self.async_set_updated_data(dict(self._state))
 
     def get_value(self, path: str) -> Any:
@@ -116,4 +119,5 @@ class XAirCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         """Store incoming values from the client."""
         if arguments:
             self._state[path] = arguments[0]
+            self.mixer_available = True
             self.async_set_updated_data(dict(self._state))
