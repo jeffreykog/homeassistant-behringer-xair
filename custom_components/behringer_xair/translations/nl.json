@@ -1,0 +1,29 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Behringer X-Air instellen",
+        "description": "Selecteer een gevonden mixer of voer handmatig een host/IP-adres in.",
+        "data": {
+          "discovered": "Gevonden mixer",
+          "host": "Host",
+          "port": "OSC-poort"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kan geen verbinding maken met de mixer."
+    },
+    "abort": {
+      "already_configured": "Deze mixer is al geconfigureerd.",
+      "unsupported_model": "Dit X-Air-model wordt niet ondersteund."
+    }
+  },
+  "entity": {
+    "switch": {
+      "input_mute": {
+        "name": "Input {channel} dempen"
+      }
+    }
+  }
+}
